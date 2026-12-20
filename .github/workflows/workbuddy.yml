@@ -67,6 +67,7 @@ jobs:
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           BARK_URL: ${{ secrets.BARK_URL }}
           WXPUSHER_APP_TOKEN: ${{ secrets.WXPUSHER_APP_TOKEN }}
+          WXPUSHER_SPT: ${{ secrets.WXPUSHER_SPT }}
           WXPUSHER_UID: ${{ secrets.WXPUSHER_UID }}
           SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
           WECOM_WEBHOOK: ${{ secrets.WECOM_WEBHOOK }}
@@ -78,7 +79,7 @@ jobs:
           WORKBUDDY_MAKEUP_MAX_PER_RUN: ${{ secrets.WORKBUDDY_MAKEUP_MAX_PER_RUN }}
           WORKBUDDY_ACTIVITY_CHAT_FALLBACK: ${{ secrets.WORKBUDDY_ACTIVITY_CHAT_FALLBACK }}
           WORKBUDDY_NOTIFY: ${{ secrets.WORKBUDDY_NOTIFY }}
-        run: python workbuddy_daily.py
+        run: python run_workbuddy_spt.py
 
       - name: Run WorkBuddy Intl
         if: ${{ always() && steps.config.outputs.intl == 'true' }}
@@ -117,3 +118,4 @@ jobs:
             git commit -m "chore: 更新运行状态 [skip ci]"
             git push
           fi
+
